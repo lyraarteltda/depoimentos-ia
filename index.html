@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script>/* gate-bootstrap: capture an early login submit before the remote gate wires up, so the first click is never lost */
+  (function(){function h(e){var f=e.target;if(f&&f.id==='gate-form'&&!window.MembershipGate){e.preventDefault();e.stopImmediatePropagation();window.__gateEarlySubmit=true;}}window.addEventListener('submit',h,true);window.__gateBootstrapDisarm=function(){window.removeEventListener('submit',h,true);};})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Depoimentos IA — Maestros da IA</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://gate.maestrosdaia.com">
+  <link rel="preload" href="https://gate.maestrosdaia.com/v1/membership-gate.js" as="script">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e1b17'/%3E%3Cpath d='M12 9c-3 0-5 2.2-5 5.2C7 17.4 9 19 11.4 19c.2 2-1 3.2-2.6 3.8-.3.5 0 1 .6.9C13 22.8 15 19.7 15 15.4 15 11.6 13.9 9 12 9zm11 0c-3 0-5 2.2-5 5.2 0 3.2 2 4.8 4.4 4.8.2 2-1 3.2-2.6 3.8-.3.5 0 1 .6.9C24 22.8 26 19.7 26 15.4 26 11.6 24.9 9 23 9z' fill='%23b08d4c'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="bg-gradient"></div>
+
+  <!-- MEMBERSHIP GATE -->
+  <div id="gate-screen" class="screen active">
+    <div class="gate-container">
+      <div class="gate-plaque">GALERIA · PROVA SOCIAL</div>
+      <div class="gate-header">
+        <div class="gate-glyph" aria-hidden="true">
+          <svg width="46" height="46" viewBox="0 0 32 32" fill="none"><path d="M12 8c-3.3 0-5.6 2.5-5.6 5.8 0 3.5 2.2 5.3 4.9 5.3.2 2.3-1.1 3.6-2.9 4.3-.4.5 0 1.2.7 1C13.2 23.5 15.4 20 15.4 15.2 15.4 11 14.1 8 12 8zm12.2 0c-3.3 0-5.6 2.5-5.6 5.8 0 3.5 2.2 5.3 4.9 5.3.2 2.3-1.1 3.6-2.9 4.3-.4.5 0 1.2.7 1C25.4 23.5 27.6 20 27.6 15.2 27.6 11 26.3 8 24.2 8z" fill="currentColor"/></svg>
+        </div>
+        <h1 class="gradient-text">Depoimentos IA</h1>
+        <p class="subtitle">Transforme feedback de clientes em prova social pronta para postar — cards, textos e mural.</p>
+        <p class="community-badge">Exclusivo para membros da Comunidade Maestros da IA</p>
+      </div>
+
+      <form id="gate-form" class="gate-form">
+        <div class="form-group">
+          <label for="gate-email">Seu e-mail cadastrado</label>
+          <input type="email" id="gate-email" placeholder="seu@email.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="gate-phone">Seu WhatsApp (com DDD)</label>
+          <input type="tel" id="gate-phone" placeholder="11999999999" autocomplete="tel">
+        </div>
+        <button type="submit" id="gate-submit" class="btn-primary">
+          <span class="btn-text">Entrar na galeria</span>
+          <span class="btn-loading" style="display:none;">Verificando...</span>
+        </button>
+        <p id="gate-error" class="error-message" style="display:none;"></p>
+      </form>
+
+      <p class="gate-footer">Ainda não é membro? <a href="https://comunidade.maestrosdaia.com" target="_blank" rel="noopener noreferrer">Conheça a Comunidade Maestros da IA</a></p>
+    </div>
+  </div>
+
+  <!-- API KEY SETUP -->
+  <div id="key-screen" class="screen">
+    <div class="key-container">
+      <div class="gate-plaque">CONFIGURAÇÃO</div>
+      <h2>Configure sua chave de API</h2>
+      <p class="subtitle">Sua chave fica salva apenas no seu navegador. Nunca é enviada para nossos servidores. Você paga só o que usar, direto no provedor.</p>
+
+      <div id="key-inputs" class="key-inputs"></div>
+
+      <div class="form-group model-pick">
+        <label for="key-model-select">Modelo de IA (opcional)</label>
+        <select id="key-model-select" class="select"></select>
+      </div>
+
+      <div class="key-actions">
+        <button id="key-continue" class="btn-primary" disabled>Entrar no estúdio</button>
+        <button id="key-skip" class="btn-secondary">Pular por enquanto</button>
+      </div>
+
+      <details class="key-info">
+        <summary>Como consigo uma chave de API?</summary>
+        <div class="key-info-content">
+          <p><strong>OpenRouter (recomendado):</strong> uma única chave acessa Claude, GPT, Gemini, DeepSeek e mais. Crie em <code>openrouter.ai/keys</code>.</p>
+          <p><strong>OpenAI:</strong> <code>platform.openai.com/api-keys</code>.</p>
+          <p><strong>Google (Gemini):</strong> <code>aistudio.google.com/apikey</code>.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION -->
+  <div id="app-screen" class="screen">
+    <header class="app-header">
+      <div class="header-left">
+        <span class="header-glyph" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none"><path d="M12 8c-3.3 0-5.6 2.5-5.6 5.8 0 3.5 2.2 5.3 4.9 5.3.2 2.3-1.1 3.6-2.9 4.3-.4.5 0 1.2.7 1C13.2 23.5 15.4 20 15.4 15.2 15.4 11 14.1 8 12 8zm12.2 0c-3.3 0-5.6 2.5-5.6 5.8 0 3.5 2.2 5.3 4.9 5.3.2 2.3-1.1 3.6-2.9 4.3-.4.5 0 1.2.7 1C25.4 23.5 27.6 20 27.6 15.2 27.6 11 26.3 8 24.2 8z" fill="currentColor"/></svg>
+        </span>
+        <h1 class="app-title">Depoimentos IA</h1>
+      </div>
+      <div class="header-right">
+        <a href="about.html" class="btn-icon" title="Sobre esta ferramenta" aria-label="Sobre">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </a>
+        <button id="manage-keys-btn" class="btn-icon" title="Gerenciar chaves de API">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+        </button>
+        <button id="logout-btn" class="btn-icon" title="Sair">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main studio">
+      <!-- LEFT: curator desk -->
+      <section class="desk" aria-label="Mesa do curador">
+        <div class="desk-plate">MESA DO CURADOR</div>
+
+        <label class="field-label" for="raw-input">Feedback bruto do cliente</label>
+        <textarea id="raw-input" class="textarea" rows="8" placeholder="Cole aqui o que seu cliente falou — do jeito que veio (WhatsApp, áudio transcrito, DM, e-mail).&#10;&#10;Tem vários? Separe cada um por uma linha em branco que eu organizo todos de uma vez."></textarea>
+        <p class="hint" id="raw-hint">Dica: pode colar bagunçado, com áudio transcrito e tudo. Eu limpo mantendo a voz autêntica.</p>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="def-name">Nome do cliente <span class="muted">(opcional)</span></label>
+            <input id="def-name" class="input" type="text" placeholder="Ex.: Marina Alves" autocomplete="off">
+          </div>
+          <div class="field">
+            <label class="field-label" for="def-role">Cargo / empresa <span class="muted">(opcional)</span></label>
+            <input id="def-role" class="input" type="text" placeholder="Ex.: CEO, Studio Marina" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="context">Seu produto/serviço <span class="muted">(opcional — dá contexto)</span></label>
+          <input id="context" class="input" type="text" placeholder="Ex.: mentoria de tráfego pago para clínicas" autocomplete="off">
+        </div>
+
+        <label class="field-label">Tom do depoimento</label>
+        <div class="chips" id="tone-chips" data-single="true" role="group" aria-label="Tom">
+          <button type="button" class="chip active" data-val="Autêntico">Autêntico</button>
+          <button type="button" class="chip" data-val="Profissional">Profissional</button>
+          <button type="button" class="chip" data-val="Entusiasmado">Entusiasmado</button>
+          <button type="button" class="chip" data-val="Minimalista">Minimalista</button>
+        </div>
+
+        <div class="grid-2 align-end">
+          <div class="field">
+            <label class="field-label" for="brand-color">Cor da marca (nos cards)</label>
+            <div class="color-row">
+              <input id="brand-color" class="color-input" type="color" value="#b08d4c">
+              <input id="brand-hex" class="input hex" type="text" value="#b08d4c" spellcheck="false" maxlength="7">
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="model-select">Modelo de IA</label>
+            <select id="model-select" class="select"></select>
+          </div>
+        </div>
+
+        <button id="generate-btn" class="btn-primary btn-generate">
+          <span class="btn-text">Curar depoimentos</span>
+          <span class="btn-loading" style="display:none;">Curando…</span>
+        </button>
+        <p id="gen-error" class="error-message" style="display:none;"></p>
+      </section>
+
+      <!-- RIGHT: gallery wall -->
+      <section class="wall" aria-label="Parede da galeria">
+        <div class="wall-rail">
+          <span class="wall-title">A GALERIA</span>
+          <div class="wall-actions" id="wall-actions" style="display:none;">
+            <button id="copy-all-btn" class="btn-ghost" title="Copiar todos os textos">Copiar tudo</button>
+            <button id="export-wall-btn" class="btn-ghost" title="Baixar mural HTML embutível">Baixar mural (HTML)</button>
+          </div>
+        </div>
+
+        <div id="empty-state" class="empty">
+          <div class="empty-frame">
+            <div class="empty-mat">
+              <span class="empty-quote">&ldquo;</span>
+              <p>Sua galeria de prova social aparece aqui.</p>
+              <p class="empty-sub">Cole um ou vários feedbacks à esquerda e clique em <strong>Curar depoimentos</strong>.</p>
+            </div>
+            <div class="empty-plate">AGUARDANDO CURADORIA</div>
+          </div>
+        </div>
+
+        <div id="gallery" class="gallery" style="display:none;"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Feito com carinho para a comunidade <strong>Maestros da IA</strong></p>
+      <p class="footer-links">
+        <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>
+        <span class="footer-sep">·</span>
+        <a href="data-deletion.html" target="_blank" rel="noopener noreferrer">Solicitar Exclusão de Dados</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- API Key Manager Modal -->
+  <div id="key-modal" class="modal" style="display:none;">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Gerenciar Chaves de API</h3>
+        <button id="modal-close" class="btn-icon">&times;</button>
+      </div>
+      <div id="modal-key-inputs" class="key-inputs"></div>
+      <div class="form-group model-pick">
+        <label for="model-select-modal">Modelo de IA</label>
+        <select id="model-select-modal" class="select"></select>
+      </div>
+      <div class="modal-actions">
+        <button id="modal-save" class="btn-primary">Salvar</button>
+        <button id="modal-clear" class="btn-danger">Limpar todas as chaves</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export canvas (offscreen) -->
+  <canvas id="export-canvas" width="1080" height="1080" style="display:none;"></canvas>
+
+  <div id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="kill-switch.js"></script>
+  <script src="rate-limiter.js"></script>
+  <script src="https://gate.maestrosdaia.com/v1/membership-gate.js"></script>
+  <script src="api-key-manager.js"></script>
+  <script src="feedback-widget.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

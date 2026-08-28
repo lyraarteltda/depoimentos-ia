@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre — Depoimentos IA</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* about page — Praise Gallery theme (concrete values; matches styles.css) */
+    .about-page { min-height: 100vh; display: flex; flex-direction: column; }
+    .about-nav {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px 26px; border-bottom: 2px solid var(--brass);
+      background: var(--frame); position: sticky; top: 0; z-index: 100;
+    }
+    .about-nav a {
+      color: var(--brass-lite); text-decoration: none; font-size: 14px; font-weight: 600;
+      display: flex; align-items: center; gap: 6px; transition: opacity .2s;
+    }
+    .about-nav a:hover { opacity: .85; }
+    .about-content { flex: 1; max-width: 720px; margin: 0 auto; padding: 48px 26px; width: 100%; }
+    .about-hero { text-align: center; margin-bottom: 44px; }
+    .about-hero h1 {
+      font-family: var(--serif); font-size: clamp(30px, 5vw, 44px); font-weight: 600;
+      color: var(--frame); line-height: 1.15; margin-bottom: 12px; letter-spacing: .01em;
+    }
+    .about-hero p { color: var(--ink-soft); font-size: 17px; max-width: 520px; margin: 0 auto; }
+    .about-section {
+      background: var(--mat); border: 1px solid var(--line-mat); border-radius: var(--radius);
+      padding: 26px; margin-bottom: 18px; box-shadow: var(--shadow-soft);
+    }
+    .about-section h2 {
+      font-family: var(--serif); font-size: 21px; font-weight: 600; color: var(--frame);
+      margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+    }
+    .about-section h2 .section-icon {
+      width: 30px; height: 30px; border-radius: 7px; display: flex; align-items: center;
+      justify-content: center; font-size: 15px; flex-shrink: 0;
+      background: rgba(176,141,76,.14); border: 1px solid rgba(176,141,76,.3);
+    }
+    .about-section p, .about-section li { color: var(--ink); font-size: 15px; line-height: 1.7; }
+    .services-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .service-item {
+      background: #fffdf8; border: 1px solid var(--line); border-left: 3px solid var(--brass);
+      border-radius: var(--radius); padding: 10px 14px; font-size: 14px; color: var(--ink);
+    }
+    .service-item strong { color: var(--brass-deep); }
+    .steps-list { list-style: none; counter-reset: steps; padding: 0; }
+    .steps-list li {
+      counter-increment: steps; display: flex; gap: 14px; padding: 14px 0;
+      border-bottom: 1px solid var(--line-mat);
+    }
+    .steps-list li:last-child { border-bottom: none; }
+    .steps-list li::before {
+      content: counter(steps); min-width: 32px; height: 32px;
+      background: var(--frame); color: var(--spot);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700; flex-shrink: 0; border: 1px solid var(--brass);
+    }
+    .byok-highlight {
+      background: rgba(176,141,76,.08); border: 1px solid rgba(176,141,76,.28);
+      border-radius: var(--radius); padding: 18px; margin-top: 14px;
+    }
+    .byok-highlight strong { color: var(--brass-deep); }
+    .cta-section { text-align: center; padding: 48px 26px; }
+    .cta-btn {
+      display: inline-block; padding: 15px 46px; background: var(--frame); color: var(--spot);
+      border: 1px solid var(--brass); border-radius: var(--radius); font-size: 17px; font-weight: 700;
+      text-decoration: none; transition: background .2s, transform .1s; box-shadow: var(--shadow-soft);
+    }
+    .cta-btn:hover { background: #34302a; }
+    .cta-btn:active { transform: scale(.98); }
+    .about-footer {
+      text-align: center; padding: 26px; color: var(--ink-soft); font-size: 13px;
+      border-top: 1px solid var(--line);
+    }
+    .about-footer a { color: var(--brass-deep); text-decoration: none; font-size: 12px; }
+    .about-footer a:hover { text-decoration: underline; }
+    .footer-sep { margin: 0 8px; color: var(--ink-soft); opacity: .5; }
+    @media (max-width: 768px) {
+      .about-content { padding: 30px 16px; }
+      .about-nav { padding: 14px 16px; }
+      .about-section { padding: 20px; }
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e1b17'/%3E%3Cpath d='M12 9c-3 0-5 2.2-5 5.2C7 17.4 9 19 11.4 19c.2 2-1 3.2-2.6 3.8-.3.5 0 1 .6.9C13 22.8 15 19.7 15 15.4 15 11.6 13.9 9 12 9zm11 0c-3 0-5 2.2-5 5.2 0 3.2 2 4.8 4.4 4.8.2 2-1 3.2-2.6 3.8-.3.5 0 1 .6.9C24 22.8 26 19.7 26 15.4 26 11.6 24.9 9 23 9z' fill='%23b08d4c'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="about-page">
+    <nav class="about-nav">
+      <a href="index.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Voltar para a ferramenta
+      </a>
+    </nav>
+
+    <div class="about-content">
+      <div class="about-hero">
+        <h1>Depoimentos IA</h1>
+        <p>Transforme feedback de clientes em prova social pronta para postar</p>
+      </div>
+
+      <div class="about-section">
+        <h2><span class="section-icon icon-what">&#128736;</span> O que faz</h2>
+        <p>O Depoimentos IA pega o feedback bruto que seus clientes te mandam — mensagens de WhatsApp, áudios transcritos, DMs, e-mails — e transforma em prova social pronta para publicar. A IA limpa e organiza cada depoimento preservando a voz autêntica do cliente (sem inventar resultados), extrai a melhor frase de impacto, gera três versões de texto (Instagram, site e depoimento completo), atribui uma nota em estrelas e monta um card visual com a cor da sua marca — exportável em PNG no tamanho de post (1080×1080) e de story (1080×1920). Você ainda baixa um "mural de depoimentos" em HTML para embutir no seu site. Cole vários de uma vez e cure a coleção inteira em segundos.</p>
+        <div class="services-list">
+          <div class="service-item"><strong>OpenRouter</strong> — uma única chave acessa Claude, GPT, Gemini, DeepSeek e mais (recomendado)</div><div class="service-item"><strong>OpenAI</strong> — chave nativa GPT</div><div class="service-item"><strong>Google Gemini</strong> — chave nativa Gemini</div>
+        </div>
+      </div>
+
+      <div class="about-section">
+        <h2><span class="section-icon icon-who">&#128101;</span> Para quem</h2>
+        <p>Infoprodutores, mentores, prestadores de serviço, agências, criadores de conteúdo e pequenos negócios que recebem elogios de clientes mas raramente transformam isso em prova social profissional e consistente. Se você coleciona feedbacks bons mas eles ficam parados no WhatsApp, esta ferramenta é para você.</p>
+      </div>
+
+      <div class="about-section">
+        <h2><span class="section-icon icon-how">&#128221;</span> Como usar</h2>
+        <ol class="steps-list">
+          <li><span>Cole o feedback bruto do seu cliente na Mesa do Curador — pode ser um ou vários (separe cada um por uma linha em branco).</span></li>
+          <li><span>Opcional: informe o nome/cargo do cliente, o seu produto/serviço para dar contexto, escolha o tom e a cor da sua marca.</span></li>
+          <li><span>Clique em "Curar depoimentos". A IA organiza cada feedback em destaque + 3 versões de texto + estrelas.</span></li>
+          <li><span>Copie o texto na versão que quiser (Instagram, site ou completo) ou baixe o card em PNG (post ou story) com a cor da sua marca.</span></li>
+          <li><span>Baixe o "mural de depoimentos" em HTML para embutir todos no seu site, ou copie a coleção inteira de uma vez.</span></li>
+        </ol>
+      </div>
+
+      <div class="about-section">
+        <h2><span class="section-icon icon-byok">&#128274;</span> Suas chaves, seu controle</h2>
+        <div class="byok-highlight">
+          <p>Esta ferramenta utiliza o modelo <strong>BYOK (Bring Your Own Key)</strong>. Isso significa que você insere sua pr&oacute;pria chave de API diretamente no navegador.</p>
+          <p style="margin-top: var(--space-md);">Sua chave fica armazenada <strong>apenas no localStorage do seu navegador</strong>. Ela <strong>nunca</strong> &eacute; enviada para nossos servidores, nunca &eacute; salva em banco de dados, e nunca sai do seu dispositivo. Voc&ecirc; tem controle total — pode visualizar, alterar ou apagar sua chave a qualquer momento.</p>
+        </div>
+      </div>
+
+      <div class="cta-section">
+        <a href="https://depoimentosia.maestrosdaia.com" class="cta-btn">Acessar ferramenta</a>
+      </div>
+    </div>
+
+    <footer class="about-footer">
+      <p>Feito com carinho para a comunidade <strong>Maestros da IA</strong></p>
+      <p style="margin-top: 8px;">
+        <a href="privacy-policy.html">Pol&iacute;tica de Privacidade</a>
+        <span class="footer-sep">&middot;</span>
+        <a href="data-deletion.html">Solicitar Exclus&atilde;o de Dados</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
